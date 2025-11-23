@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('apellido', 100);
             $table->string('email')->unique();
             $table->string('telefono', 20)->nullable();
-            $table->string('direccion')->nullable();
             $table->timestamps(); // created_at y updated_at
         });
     }

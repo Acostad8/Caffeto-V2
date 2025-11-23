@@ -13,9 +13,10 @@ class VentaController extends Controller
 {
     public function index()
     {
-        $ventas = Venta::with('cliente', 'productos')->get();
+        $ventas = Venta::with('cliente', 'detalleVentas.producto')->get();
         return view('ventas.index', compact('ventas'));
     }
+
 
     public function create()
     {
@@ -24,6 +25,8 @@ class VentaController extends Controller
         return view('ventas.create', compact('clientes', 'productos'));
     }
 
+
+    
     public function store(Request $request)
     {
         $request->validate([
@@ -34,32 +37,71 @@ class VentaController extends Controller
             'productos.*.cantidad' => 'required|integer|min:1',
         ]);
 
-        DB::transaction(function () use ($request) {
-            $total = 0;
-            foreach ($request->productos as $p) {
-                $producto = Producto::find($p['id']);
-                $total += $producto->precio * $p['cantidad'];
-            }
+        try {
+            DB::transaction(function () use ($request) {
+                $total = 0;
+                $productosInsuficientes = [];
 
-            $venta = Venta::create([
-                'cliente_id' => $request->cliente_id,
-                'total' => $total,
-                'metodo_pago' => $request->metodo_pago,
-                'fecha' => now(),
-            ]);
+                // Primera pasada: verificar stock
+                foreach ($request->productos as $p) {
+                    $producto = Producto::find($p['id']);
 
-            foreach ($request->productos as $p) {
-                $producto = Producto::find($p['id']);
-                DetalleVenta::create([
-                    'venta_id' => $venta->id,
-                    'producto_id' => $producto->id,
-                    'cantidad' => $p['cantidad'],
-                    'precio_unitario' => $producto->precio,
+                    if ($producto->stock < $p['cantidad']) {
+                        $productosInsuficientes[] = [
+                            'producto' => $producto->nombre,
+                            'stock_actual' => $producto->stock,
+                            'cantidad_solicitada' => $p['cantidad']
+                        ];
+                    }
+
+                    $subtotal = $producto->precio * $p['cantidad'];
+                    $total += $subtotal;
+                }
+
+                // Si hay productos con stock insuficiente, lanzar error
+                if (!empty($productosInsuficientes)) {
+                    $mensajeError = "Stock insuficiente:<br>";
+                    foreach ($productosInsuficientes as $item) {
+                        $mensajeError .= "- {$item['producto']}: Stock actual {$item['stock_actual']}, solicitado {$item['cantidad_solicitada']}<br>";
+                    }
+                    throw new \Exception($mensajeError);
+                }
+
+                // Crear la venta
+                $venta = Venta::create([
+                    'cliente_id' => $request->cliente_id,
+                    'total' => $total,
+                    'metodo_pago' => $request->metodo_pago,
+                    'fecha' => now(),
                 ]);
-            }
-        });
 
-        return redirect()->route('ventas.index')->with('success', 'Venta registrada correctamente.');
+                // Segunda pasada: crear detalles y actualizar stock
+                foreach ($request->productos as $p) {
+                    $producto = Producto::find($p['id']);
+                    $subtotal = $producto->precio * $p['cantidad'];
+
+                    DetalleVenta::create([
+                        'venta_id' => $venta->id,
+                        'producto_id' => $producto->id,
+                        'cantidad' => $p['cantidad'],
+                        'precio_unitario' => $producto->precio,
+                        'subtotal' => $subtotal
+                    ]);
+
+                    // Descontar stock
+                    $producto->stock -= $p['cantidad'];
+                    $producto->save();
+                }
+            });
+
+            return redirect()->route('ventas.index')
+                ->with('success', 'Venta registrada correctamente.');
+
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['error' => $e->getMessage()]);
+        }
     }
 
     public function show(Venta $venta)

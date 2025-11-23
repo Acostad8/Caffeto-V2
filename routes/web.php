@@ -33,4 +33,3 @@ Route::resource('proveedores', ProveedorController::class);
 Route::resource('productos', ProductoController::class);
 Route::resource('inventario', InventarioController::class);
 Route::resource('ventas', VentaController::class);
-Route::resource('detalle-ventas', DetalleVentaController::class);

@@ -24,7 +24,6 @@ class ProveedorController extends Controller
             'nombre' => 'required|max:150',
             'email' => 'required|email|unique:proveedores,email',
             'telefono' => 'nullable|max:20',
-            'direccion' => 'nullable|string',
         ]);
 
         Proveedor::create($request->all());
@@ -47,7 +46,6 @@ class ProveedorController extends Controller
             'nombre' => 'required|max:150',
             'email' => 'required|email|unique:proveedores,email,' . $proveedor->id,
             'telefono' => 'nullable|max:20',
-            'direccion' => 'nullable|string',
         ]);
 
         $proveedor->update($request->all());

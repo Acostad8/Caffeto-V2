@@ -7,11 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class DetalleVenta extends Model
 {
-    use HasFactory;
-
     protected $table = 'detalle_ventas';
 
-    protected $fillable = ['venta_id', 'producto_id', 'cantidad', 'precio_unitario'];
+    protected $fillable = [
+        'venta_id',
+        'producto_id',
+        'cantidad',
+        'precio_unitario',
+        'subtotal'
+    ];
 
     public function venta()
     {
@@ -23,3 +27,6 @@ class DetalleVenta extends Model
         return $this->belongsTo(Producto::class);
     }
 }
+
+
+
