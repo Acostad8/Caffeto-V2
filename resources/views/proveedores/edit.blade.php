@@ -23,6 +23,6 @@
         <input type="text" name="telefono" value="{{ $proveedor->telefono }}" class="w-full border px-3 py-2 rounded">
     </div>
 
-    <button class="bg-purple-600 px-4 py-2 text-white rounded">Actualizar</button>
+    <button class="bg-amber-600 px-4 py-2 text-white rounded">Actualizar</button>
 </form>
 @endsection

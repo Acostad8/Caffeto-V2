@@ -27,6 +27,12 @@
             class="w-full border px-3 py-2 rounded focus:ring focus:ring-purple-300">
     </div>
 
+    <div class="mb-4">
+        <label class="block font-semibold">Stock</label>
+        <input type="number" name="stock" step="0.01" value="{{ $producto->stock }}"
+            class="w-full border px-3 py-2 rounded focus:ring focus:ring-purple-300">
+    </div>
+
 
 
     <div class="mb-4">

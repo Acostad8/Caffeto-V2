@@ -29,7 +29,14 @@ require __DIR__.'/auth.php';
 
 
 Route::resource('clientes', ClienteController::class);
-Route::resource('proveedores', ProveedorController::class);
+// Route::resource('proveedores', ProveedorController::class);
 Route::resource('productos', ProductoController::class);
 Route::resource('inventario', InventarioController::class);
 Route::resource('ventas', VentaController::class);
+
+
+Route::resource('proveedores', ProveedorController::class)->parameters([
+    'proveedores' => 'proveedor'
+]);
+
+

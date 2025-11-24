@@ -281,87 +281,12 @@
             }
         }
 
-        function validarStockAntesDeEnviar() {
-            let stockValido = true;
-            const errores = [];
 
-            document.querySelectorAll('.producto-fila').forEach(fila => {
-                const select = fila.querySelector('.select-producto');
-                const cantidadInput = fila.querySelector('.input-cantidad');
 
-                if (select.value && cantidadInput.value) {
-                    const selectedOption = select.options[select.selectedIndex];
-                    const stock = parseInt(selectedOption.getAttribute('data-stock')) || 0;
-                    const cantidad = parseInt(cantidadInput.value) || 0;
-                    const productoNombre = selectedOption.text.split(' - ')[0];
 
-                    if (cantidad > stock) {
-                        stockValido = false;
-                        errores.push(`${productoNombre}: Stock ${stock}, solicitado ${cantidad}`);
-                        fila.classList.add('border-red-500', 'bg-red-50');
-                    } else {
-                        fila.classList.remove('border-red-500', 'bg-red-50');
-                    }
-                }
-            });
-
-            if (!stockValido) {
-                alert('Error de stock:\n' + errores.join('\n'));
-                return false;
-            }
-
-            return true;
-        }
-
-        // Validación antes de enviar el formulario
-        document.getElementById('ventaForm').addEventListener('submit', function (e) {
-            const productosSeleccionados = document.querySelectorAll('.select-producto');
-            let productosValidos = true;
-
-            productosSeleccionados.forEach(select => {
-                if (!select.value) {
-                    productosValidos = false;
-                    select.classList.add('border-red-500');
-                } else {
-                    select.classList.remove('border-red-500');
-                }
-            });
-
-            if (!productosValidos) {
-                e.preventDefault();
-                alert('Por favor, seleccione un producto para todas las filas');
-                return;
-            }
-
-            if (!validarStockAntesDeEnviar()) {
-                e.preventDefault();
-                return false;
-            }
-        });
 
         // Restaurar datos del formulario si hay error (para productos)
-        @if (old('productos'))
-            // Limpiar filas existentes
-            productosContainer.innerHTML = '';
-        productoCount = 0;
 
-        // Recrear filas con datos antiguos
-        @foreach(old('productos') as $index => $producto)
-        agregarFilaProducto();
-        const ultimaFila = productosContainer.lastElementChild;
-        const select = ultimaFila.querySelector('.select-producto');
-        const cantidadInput = ultimaFila.querySelector('.input-cantidad');
-
-        // Establecer valores
-        select.value = '{{ $producto["id"] }}';
-        cantidadInput.value = '{{ $producto["cantidad"] }}';
-
-        // Actualizar UI
-        actualizarPrecioYStock(select);
-        actualizarSubtotal(cantidadInput);
-        @endforeach
-        calcularTotal();
-        @endif
     });
 </script>
 

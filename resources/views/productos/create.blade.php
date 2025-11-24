@@ -24,10 +24,15 @@
     </div>
 
     <div class="mb-4">
+        <label>Stock</label>
+        <input type="number" step="0.01" name="stock" class="w-full border px-3 py-2 rounded">
+    </div>
+
+    <div class="mb-4">
         <label>Proveedor</label>
         <select name="proveedor_id" class="w-full border px-3 py-2 rounded">
             @foreach($proveedores as $proveedor)
-                <option value="{{ $proveedor->id }}">{{ $proveedor->nombre }}</option>
+            <option value="{{ $proveedor->id }}">{{ $proveedor->nombre }}</option>
             @endforeach
         </select>
     </div>

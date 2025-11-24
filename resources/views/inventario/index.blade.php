@@ -31,7 +31,7 @@
                     <td class="px-4 py-3 text-center">{{ $inv->id }}</td>
                     <td class="px-4 py-3 text-center">{{ $inv->producto->nombre }}</td>
                     <td class="px-4 py-3 text-center">{{ $inv->cantidad }}</td>
-                    <td class="px-4 py-3 text-center">{{ $inv->updated_at->format('d/m/Y') }}</td>x 
+                    <td class="px-4 py-3 text-center">{{ $inv->updated_at->format('d/m/Y') }}</td>
                     <td class="px-4 py-3 text-center">{{ $inv->ubicacion }}</td>
                     <td class="px-4 py-3 text-center space-x-3">
                         <a href="{{ route('inventario.show', $inv->id) }}" class="text-blue-600">
@@ -40,7 +40,6 @@
                         <a href="{{ route('inventario.edit', $inv->id) }}" class="text-yellow-500">
                             <i class="fas fa-edit"></i>
                         </a>
-
                         <form action="{{ route('inventario.destroy', $inv->id) }}" method="POST" class="inline">
                             @csrf
                             @method('DELETE')
@@ -49,13 +48,10 @@
                             </button>
                         </form>
                     </td>
-
                 </tr>
                 @endforeach
             </tbody>
         </table>
     </div>
 </div>
-
-
 @endsection

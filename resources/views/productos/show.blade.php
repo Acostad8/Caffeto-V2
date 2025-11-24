@@ -19,6 +19,9 @@
         <strong>Precio:</strong> ${{ number_format($producto->precio, 2) }}
     </p>
     <p class="mb-2">
+        <strong>Stock:</strong> {{ $producto->stock }}
+    </p>
+    <p class="mb-2">
         <strong>Proveedor:</strong> {{ $producto->proveedor->nombre }}
     </p>
 </div>

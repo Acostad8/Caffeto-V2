@@ -20,6 +20,7 @@
                     <th class="px-4 py-3 text-center">#</th>
                     <th class="px-4 py-3 text-center">Nombre</th>
                     <th class="px-4 py-3 text-center">Precio</th>
+                    <th class="px-4 py-3 text-center">Stock</th>
                     <th class="px-4 py-3 text-center">Proveedor</th>
                     <th class="px-4 py-3 text-center">Acciones</th>
                 </tr>
@@ -31,6 +32,7 @@
                     <td class="px-4 py-3 text-center ">{{ $producto->id }}</td>
                     <td class="px-4 py-3 text-center">{{ $producto->nombre }}</td>
                     <td class="px-4 py-3 text-center">${{ number_format($producto->precio, 2) }}</td>
+                    <td class="px-4 py-3 text-center">{{ $producto->stock }}</td>
                     <td class="px-4 py-3 text-center">{{ $producto->proveedor->nombre }}</td>
 
                     <td class="px-4 py-3 text-center space-x-3">
