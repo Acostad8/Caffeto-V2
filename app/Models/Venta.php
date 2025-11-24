@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Venta extends Model
 {
-    use HasFactory;
-
     protected $fillable = ['cliente_id', 'total', 'fecha', 'metodo_pago'];
 
     public function cliente()
@@ -21,10 +19,13 @@ class Venta extends Model
         return $this->hasMany(DetalleVenta::class);
     }
 
+    // OPCIONAL — solo si quieres usar ->productos
     public function productos()
     {
         return $this->belongsToMany(Producto::class, 'detalle_ventas')
-                    ->withPivot('cantidad', 'precio_unitario')
+                    ->withPivot(['cantidad', 'precio_unitario', 'subtotal'])
                     ->withTimestamps();
     }
 }
+
+

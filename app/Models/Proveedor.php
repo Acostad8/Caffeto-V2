@@ -9,6 +9,8 @@ class Proveedor extends Model
 {
     use HasFactory;
 
+    protected $table = 'proveedores';
+
     protected $fillable = ['nombre', 'email', 'telefono', 'direccion'];
 
     public function productos()

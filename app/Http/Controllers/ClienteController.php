@@ -25,7 +25,6 @@ class ClienteController extends Controller
             'apellido' => 'required|max:100',
             'email' => 'required|email|unique:clientes,email',
             'telefono' => 'nullable|max:20',
-            'direccion' => 'nullable|string',
         ]);
 
         Cliente::create($request->all());
@@ -50,7 +49,6 @@ class ClienteController extends Controller
             'apellido' => 'required|max:100',
             'email' => 'required|email|unique:clientes,email,' . $cliente->id,
             'telefono' => 'nullable|max:20',
-            'direccion' => 'nullable|string',
         ]);
 
         $cliente->update($request->all());

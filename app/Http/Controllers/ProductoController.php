@@ -25,7 +25,8 @@ class ProductoController extends Controller
         $request->validate([
             'nombre' => 'required|max:150',
             'descripcion' => 'nullable|string',
-            'precio' => 'required|numeric',
+            'precio' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0', // NUEVA VALIDACIÓN
             'proveedor_id' => 'required|exists:proveedores,id',
         ]);
 
@@ -49,7 +50,8 @@ class ProductoController extends Controller
         $request->validate([
             'nombre' => 'required|max:150',
             'descripcion' => 'nullable|string',
-            'precio' => 'required|numeric',
+            'precio' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0', // NUEVA VALIDACIÓN
             'proveedor_id' => 'required|exists:proveedores,id',
         ]);
 
